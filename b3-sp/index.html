@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直しの見本: お知らせの記事に貼った表と写真が、スマホで横にはみ出す(練習用の架空のお店)｜ためし工房</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#f6f5f2;line-height:1.75}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-size:1.35rem;line-height:1.5;margin:0 0 6px}
+  .note{font-size:.85rem;color:#666;margin:0 0 24px}
+  h2{font-size:1.05rem;margin:32px 0 10px;padding-left:10px;border-left:4px solid #3b5b43}
+  .card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 16px}
+  pre{background:#1f2328;color:#e6e6e6;border-radius:6px;padding:12px 14px;font-size:.78rem;overflow-x:auto;line-height:1.6;margin:0}
+  .add{background:#1d4a2a;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
+  th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#eef1ec}
+  .ok{color:#2d5a36;font-weight:bold}
+  .legend{font-size:.78rem;color:#666;margin-top:6px}
+  .shots{display:flex;gap:10px;flex-wrap:wrap}
+  .shots figure{margin:0;flex:1 1 200px;max-width:240px}
+  .shots img{width:100%;border:1px solid #bbb;border-radius:6px;display:block}
+  .shots figcaption{font-size:.78rem;color:#555;margin-top:4px}
+  footer{font-size:.8rem;color:#666;margin-top:36px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>直しの見本: お知らせの記事に貼った表と写真が、スマホで横にはみ出す</h1>
+  <p class="note">このページは、練習用に作った架空のお店「ためし菓子店」を使った見本です。実在のお客様のサイトではありません。</p>
+
+  <h2>1. 起きたこと</h2>
+  <div class="card">
+    お店の方が、お知らせの記事に、値段の表と写真を編集画面から貼りました。パソコンではきれいに見えますが、スマホ(画面の幅 390px)で開くと、ページの幅が 1216px に広がり、写真の右側と表が画面の外に出ます。お客様は指で横に動かさないと、値段とご予約の締切が読めません。
+  </div>
+  <div class="shots" style="margin-top:14px">
+    <figure><img src="before_390.png" alt="直す前のスマホの画面"><figcaption>直す前(390px)。写真が画面の外へ出て、表はその下でさらに右へはみ出す</figcaption></figure>
+  </div>
+
+  <h2>2. 原因(3か所)</h2>
+  <table>
+    <tr><th>場所</th><th>何が起きているか</th></tr>
+    <tr><td>テーマの見出しの帯</td><td>幅が 960px に決め打ちされている(制作のときのまま)</td></tr>
+    <tr><td>記事に貼った写真</td><td>元の大きさ(幅 1200px)のまま表示され、画面の幅に縮まない</td></tr>
+    <tr><td>記事に貼った表</td><td>編集画面が幅 900px を表に書き込んでいる。狭めると見出しが「ご/予/約」と1文字ずつ折れる</td></tr>
+  </table>
+  <p class="legend">お店の方が今後も記事を足していくので、記事の中身を1本ずつ直すのではなく、テーマの CSS 側で、これから貼る表と写真にも効くように直します。</p>
+
+  <h2>3. 直したところ(テーマの CSS に6行を足した。記事の中身には触っていない)</h2>
+<pre><span class="add">+ .site-header{width:auto;max-width:960px;box-sizing:border-box}</span><span class="add">+ .entry img{max-width:100%;height:auto}</span><span class="add">+ .entry table{display:block;max-width:100%;overflow-x:auto}</span><span class="add">+ .entry th,.entry td{white-space:nowrap}</span><span class="add">+ .entry tr>:first-child{position:sticky;left:-1px;background:#f4f1ea}</span><span class="add">+ @media (max-width:600px){.entry table{font-size:14px}}</span></pre>
+  <p class="legend">写真は画面の幅に縮め、表は表の中だけで横に動かせる箱にしました。文字は折らずに1行で見せ、左の「商品」の列は横に動かしても残るので、どの商品の値段かが分かります。</p>
+  <div class="shots" style="margin-top:14px">
+    <figure><img src="after_390.png" alt="直した後のスマホの画面"><figcaption>直した後(390px)。ページは画面の幅に収まる</figcaption></figure>
+    <figure><img src="after_390_scrolled.png" alt="直した後に表を右へ動かした画面"><figcaption>表を右へ動かしたところ。「商品」の列は残る</figcaption></figure>
+  </div>
+
+  <h2>4. 実際に開いて測った結果(幅 390px の画面)</h2>
+  <table>
+    <tr><th>測った所</th><th>直す前</th><th>直した後</th></tr>
+    <tr><td>ページの幅</td><td>1216px</td><td class="ok">390px(画面の幅)</td></tr>
+    <tr><td>見出しの帯の幅</td><td>992px</td><td class="ok">390px</td></tr>
+    <tr><td>写真の幅</td><td>1200px</td><td class="ok">358px(余白の内側)</td></tr>
+    <tr><td>表の外の幅</td><td>900px</td><td class="ok">358px(中身 620px は表の中で横に動かす)</td></tr>
+    <tr><td>表の見出しの高さ</td><td>37px(1行)</td><td class="ok">5つとも 34px(1行。1文字ずつ折れない)</td></tr>
+  </table>
+  <p class="legend">数字は、直す前と後のページをそれぞれ幅 390px で開き、各部の幅を読み取った値です。</p>
+
+  <h2>5. お渡しする物</h2>
+  <div class="card">
+    テーマに足す CSS の行と、どこに足すかと、上の確かめた結果の表です。記事の中身は直さないので、お店の方の編集画面の使い方は変わりません。反映は御社の名前で行っていただきます。サーバーやサイトのパスワードはお預かりしません。
+  </div>
+
+  <p style="margin-top:28px"><a href="../web-mihon/index.html">ほかの見本(PHP の更新の後の不具合・通販の引っ越し)を見る</a> ・ <a href="../yago/index.html">ためし工房について</a></p>
+  <footer>ためし工房 ── 制作会社さまの、公開後の小さな直しの外注先。このページは見本で、架空のお店を使っています。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作業の見本集(Web の直し・移行)｜ためし工房</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#f6f5f2;line-height:1.75}
+  main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:1.4rem;margin:0 0 6px}
+  .note{font-size:.85rem;color:#666;margin:0 0 22px}
+  a.item{display:block;background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 16px;margin:0 0 12px;color:#222;text-decoration:none}
+  a.item b{color:#2d5a36}
+  .tag{display:inline-block;font-size:.75rem;background:#eef1ec;border-radius:4px;padding:0 6px;margin-right:6px}
+  footer{font-size:.8rem;color:#666;margin-top:30px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>作業の見本集</h1>
+  <p class="note">どれも、練習用に作った架空のお店「ためし菓子店」で行った作業の見本です。実在のお客様の実績ではありません。各ページに、何が困るか・原因・直したところ・実際に確かめた結果を載せています。</p>
+
+  <a class="item" href="../ec-migrate/index.html"><span class="tag">移行</span><b>通販のお店を引っ越したあと、古い商品ページを「見つかりません」にしない</b><br>古い住所14本の対応表を作り、読み込む前の確かめで抜け2本を見つけて0本にした例。</a>
+
+  <a class="item" href="../b3-php/index.html"><span class="tag">不具合</span><b>サーバーの PHP を 8 に上げたら、問い合わせフォームが送れなくなった</b><br>原因2か所・直した3行。PHP 7.4 と 8.3 で計12回動かした結果つき。</a>
+
+  <a class="item" href="../b3-sp/index.html"><span class="tag">表示</span><b>お知らせの記事に貼った表と写真が、スマホで横にはみ出す</b><br>記事の中身には触らず、テーマの CSS 6行で、ページの幅 1216px を画面の幅 390px に収めた例。</a>
+
+  <footer>ためし工房 ── 小さなお店・会社のホームページの直し</footer>
+</main>
+</body>
+</html>

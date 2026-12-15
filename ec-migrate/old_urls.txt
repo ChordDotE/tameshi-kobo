@@ -1,0 +1,14 @@
+/item/101.html
+/item/102.html
+/item/103.html
+/item/104.html
+/item/105.html
+/item/106.html
+/category/gift.html
+/category/seasonal.html
+/category/all.html
+/guide/shipping.html
+/guide/faq.html
+/guide/payment.html
+/company.html
+/contact.html

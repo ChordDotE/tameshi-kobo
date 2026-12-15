@@ -1,0 +1,13 @@
+Redirect from,Redirect to
+/item/101.html,/products/yakigashi-tsumeawase
+/item/102.html,/products/pound-cake-kisetsu
+/item/103.html,/products/financier-5
+/item/104.html,/products/madeleine-8
+/item/105.html,/products/cookie-can
+/category/gift.html,/collections/gift
+/category/seasonal.html,/collections/seasonal
+/category/all.html,/collections/all
+/guide/shipping.html,/pages/shipping
+/guide/faq.html,/pages/faq
+/company.html,/pages/about
+/contact.html,/pages/contact

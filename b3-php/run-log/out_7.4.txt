@@ -1,0 +1,78 @@
+Unable to find image 'php:7.4-cli' locally
+7.4-cli: Pulling from library/php
+a603fa5e3b41: Pulling fs layer
+d3e4898bfd25: Pulling fs layer
+fb5a4c8af82f: Pulling fs layer
+30f377be4678: Pulling fs layer
+156740b07ef8: Pulling fs layer
+c77004105467: Pulling fs layer
+c428f1a49423: Pulling fs layer
+a8e3b94fe6c1: Pulling fs layer
+972155ae644b: Pulling fs layer
+30f377be4678: Download complete
+fb5a4c8af82f: Download complete
+c428f1a49423: Download complete
+d3e4898bfd25: Download complete
+a8e3b94fe6c1: Download complete
+a603fa5e3b41: Download complete
+972155ae644b: Download complete
+c77004105467: Download complete
+156740b07ef8: Download complete
+Digest: sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5
+Status: Downloaded newer image for php:7.4-cli
+PHP 7.4.33 (cli) (built: Nov 15 2022 06:01:17) ( NTS )
+mbstring
+=== 7.4.33 send_before A
+--stdout
+
+Deprecated: The each() function is deprecated. This message will be suppressed on further calls in /w/send_before.php on line 10
+
+Warning: Cannot modify header information - headers already sent by (output started at /w/send_before.php:10) in /w/send_before.php on line 17
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 7.4.33 send_before B
+--stdout
+
+Deprecated: The each() function is deprecated. This message will be suppressed on further calls in /w/send_before.php on line 10
+
+Warning: count(): Parameter must be an array or an object that implements Countable in /w/send_before.php on line 14
+
+Warning: Cannot modify header information - headers already sent by (output started at /w/send_before.php:10) in /w/send_before.php on line 17
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 7.4.33 send_before C
+--stdout
+
+Deprecated: The each() function is deprecated. This message will be suppressed on further calls in /w/send_before.php on line 10
+
+Notice: Undefined index: name in /w/send_before.php on line 11
+
+Warning: count(): Parameter must be an array or an object that implements Countable in /w/send_before.php on line 14
+
+Warning: Cannot modify header information - headers already sent by (output started at /w/send_before.php:10) in /w/send_before.php on line 17
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 7.4.33 send_after A
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 7.4.33 send_after B
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 7.4.33 send_after C
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0

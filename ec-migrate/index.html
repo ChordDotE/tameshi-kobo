@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作業の見本: 通販の引っ越しで、古い商品ページを404にしない(練習用の架空のお店)｜ためし工房</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#f6f5f2;line-height:1.75}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-size:1.35rem;line-height:1.5;margin:0 0 6px}
+  .note{font-size:.85rem;color:#666;margin:0 0 24px}
+  h2{font-size:1.05rem;margin:32px 0 10px;padding-left:10px;border-left:4px solid #3b5b43}
+  .card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 16px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;background:#fff}
+  th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-all}
+  th{background:#eef1ec}
+  .ng{color:#a12a2a;font-weight:bold}
+  .ok{color:#2d5a36;font-weight:bold}
+  pre{background:#1f2328;color:#e6e6e6;border-radius:6px;padding:12px 14px;font-size:.76rem;overflow-x:auto;line-height:1.6;margin:0}
+  .legend{font-size:.78rem;color:#666;margin-top:6px}
+  footer{font-size:.8rem;color:#666;margin-top:36px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>作業の見本: 通販のお店を引っ越したあと、古い商品ページを「見つかりません」にしない</h1>
+  <p class="note">練習用に作った架空のお店「ためし菓子店」を使った見本です。実在のお客様のお店ではありません。</p>
+
+  <h2>1. 何が困るか</h2>
+  <div class="card">
+    古いカートから Shopify へ引っ越すと、商品ページの住所(URL)が変わります。たとえば <code>/item/101.html</code> は <code>/products/yakigashi-tsumeawase</code> になります。古い住所のままのブックマーク、検索結果、ブログや取引先のサイトのリンクから来たお客様は、「ページが見つかりません」に出て、買わずに帰ってしまいます。Shopify には、古い住所から新しい住所へ案内する「URL リダイレクト」の表を CSV で読み込む機能があります。この見本は、その表を作り、読み込む前に抜けを見つけるまでの作業です。
+  </div>
+
+  <h2>2. 古い住所と新しい住所の対応表(読み込む CSV)</h2>
+<pre>Redirect from,Redirect to
+/item/101.html,/products/yakigashi-tsumeawase
+/item/102.html,/products/pound-cake-kisetsu
+  …(中略)…
+/company.html,/pages/about
+/contact.html,/pages/contact</pre>
+  <p class="legend">Shopify の URL リダイレクトの読み込み形式(左が古い住所、右が新しい住所)。全文は redirects_after.csv。</p>
+
+  <h2>3. 読み込む前の確かめで、2本の抜けが見つかった</h2>
+  <p>古いお店にあった住所14本を全部たどり、新しいお店の生きたページに着くかを確かめました。最初の表(12本)では、2本が「見つかりません」に出ました。</p>
+  <table>
+    <tr><th>古い住所</th><th>最初の表</th><th>抜けの理由</th><th>直した表</th></tr>
+    <tr><td>/item/106.html</td><td class="ng">404</td><td>販売を終えた商品で、新しいお店に商品ページが無い</td><td class="ok">季節の商品の一覧へ案内(301 → 200)</td></tr>
+    <tr><td>/guide/payment.html</td><td class="ng">404</td><td>お支払い方法のページを、対応表に入れ忘れていた</td><td class="ok">新しいお支払いのページへ(301 → 200)</td></tr>
+    <tr><td>ほか12本</td><td class="ok">301 → 200</td><td>—</td><td class="ok">301 → 200</td></tr>
+  </table>
+  <p class="legend">販売を終えた商品は、対応表から漏れやすい所です。新しいお店に行き先が無いので、近い一覧へ案内します。</p>
+
+  <h2>4. 確かめた方法と結果</h2>
+  <div class="card">
+    手元に、新しいお店と同じ応答をする練習用の模擬のお店を立てました。対応表を読み込ませ、古い住所14本を1本ずつたどって、案内の先(301)と着いたページ(200)を確かめています。<br>
+    結果: 最初の表は <span class="ng">NG 2本</span>、直した表は <span class="ok">NG 0本</span>。確かめに使った小さなプログラム(check_redirects.py)と、2回分の記録(run-log/)も、そのままお渡しできます。
+  </div>
+
+  <h2>5. お渡しする物</h2>
+  <div class="card">
+    対応表の CSV(そのまま Shopify に読み込める形)、抜けの一覧と直した理由、確かめのプログラムと記録です。本物のお店で行うときは、読み込んだ後に同じ確かめを本番の住所でもう一度流し、0本になったのを見てご報告します。
+  </div>
+
+  <footer>ためし工房 ── 小さなお店・会社のホームページの直し。このページは見本で、架空のお店を使っています。</footer>
+</main>
+</body>
+</html>

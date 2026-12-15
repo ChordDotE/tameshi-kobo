@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直しの見本: PHP 8 に上げたら問い合わせが送れなくなった(練習用の架空のお店)｜ためし工房</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#f6f5f2;line-height:1.75}
+  main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+  h1{font-size:1.35rem;line-height:1.5;margin:0 0 6px}
+  .note{font-size:.85rem;color:#666;margin:0 0 24px}
+  h2{font-size:1.05rem;margin:32px 0 10px;padding-left:10px;border-left:4px solid #3b5b43}
+  .card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 16px}
+  .screen{background:#fff;border:1px solid #bbb;border-radius:6px;overflow:hidden}
+  .screen .bar{background:#e9e9e9;font-size:.75rem;color:#555;padding:4px 10px}
+  .screen .body{padding:14px 16px;font-size:.9rem}
+  .err{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;color:#000;white-space:pre-wrap;word-break:break-all}
+  .ok{color:#2d5a36;font-weight:bold}
+  pre{background:#1f2328;color:#e6e6e6;border-radius:6px;padding:12px 14px;font-size:.78rem;overflow-x:auto;line-height:1.6;margin:0}
+  .del{background:#5a1e22;display:block}
+  .add{background:#1d4a2a;display:block}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;background:#fff}
+  th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#eef1ec;white-space:nowrap}
+  .legend{font-size:.78rem;color:#666;margin-top:6px}
+  footer{font-size:.8rem;color:#666;margin-top:36px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>直しの見本: サーバーの PHP を 8 に上げたら、問い合わせフォームが送れなくなった</h1>
+  <p class="note">このページは、練習用に作った架空のお店「ためし菓子店」を使った見本です。実在のお客様のサイトではありません。</p>
+
+  <h2>1. 起きたこと</h2>
+  <div class="card">
+    レンタルサーバーの案内に従って PHP を 7.4 から 8 に上げたあと、問い合わせフォームの「送信」を押すと、白い画面に英語の誤りが出て、メールが届かなくなりました。見た目のページは今までどおり開くので、お客様から「送れない」と言われるまで気づきにくい型です。
+  </div>
+  <p style="margin:14px 0 6px">「送信」を押した後の画面(直す前):</p>
+  <div class="screen">
+    <div class="bar">https://(練習用のお店)/contact/send.php</div>
+    <div class="body err">Fatal error: Uncaught Error: Call to undefined function each() in /home/shop/public_html/contact/send.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/shop/public_html/contact/send.php on line 10</div>
+  </div>
+
+  <h2>2. 原因(2か所)</h2>
+  <table>
+    <tr><th>場所</th><th>PHP 7.4 まで</th><th>PHP 8 から</th></tr>
+    <tr><td>10行目 <code>each()</code></td><td>古い書き方だが動く(7.2 から非推奨の注意)</td><td>関数ごと削除され、ここで止まる</td></tr>
+    <tr><td>14行目 <code>count($items)</code></td><td>品を選ばないと null。注意が出るだけで進む</td><td>null を数えると TypeError で止まる。今は10行目で先に止まるので見えないが、10行目だけ直すと、品を選ばない人だけ送れないまま残る</td></tr>
+  </table>
+  <p class="legend">画面に出る誤りは10行目の1つだけです。2か所目は1か所目を直した後に出てくるので、「誤りが消えたから直った」と思うと、品を選ばない人だけ取り残します。試すときは「品を選ばずに送る」も必ず押します。</p>
+
+  <h2>3. 直したところ(変えたのは3行)</h2>
+<pre><span class="del">- while (list($key, $label) = each($fields)) {</span><span class="add">+ foreach ($fields as $key => $label) {</span><span class="del">-     $lines[] = $label . ': ' . trim($_POST[$key]);</span><span class="add">+     $lines[] = $label . ': ' . trim($_POST[$key] ?? '');</span>  }
+<span class="del">- $lines[] = '予約の品の数: ' . count($items);</span><span class="add">+ $lines[] = '予約の品の数: ' . count((array) $items);</span></pre>
+  <p class="legend">赤い行が直す前、緑の行が直した後。直した後のファイルは PHP 7.4 でも 8 でも同じに動くので、版を上げる前に入れ替えておけます。</p>
+
+  <h2>4. 実際に動かして確かめた結果</h2>
+  <p class="legend" style="margin-top:0">PHP 7.4.33 と PHP 8.3.37 で、直す前と直した後を、3通りの送り方で動かしました(計12回)。</p>
+  <table>
+    <tr><th>送り方</th><th>直す前・PHP 8</th><th>直した後・PHP 7.4 と 8</th></tr>
+    <tr><td>品を選んで送る</td><td>10行目で止まる</td><td class="ok">最後まで進む・注意なし</td></tr>
+    <tr><td>品を選ばずに送る</td><td>10行目で止まる</td><td class="ok">最後まで進む・注意なし</td></tr>
+    <tr><td>名前の欄が無いまま送る</td><td>10行目で止まる</td><td class="ok">最後まで進む・注意なし</td></tr>
+  </table>
+  <p class="legend">直す前を PHP 7.4 で動かすと3通りとも最後まで進みますが、each() の非推奨の注意などが出ます。直した後は、どちらの版でも注意が1つも出ません。</p>
+
+  <h2>5. お渡しする物</h2>
+  <div class="card">
+    直したファイル1本と、上の差(どの行をどう変えたか)と、確かめた結果の表です。反映は御社の名前で行っていただきます。サーバーやサイトのパスワードはお預かりしません。
+  </div>
+
+  <p style="margin-top:28px"><a href="../web-mihon/index.html">ほかの見本(スマホの表示・通販の引っ越し)を見る</a> ・ <a href="../yago/index.html">ためし工房について</a></p>
+  <footer>ためし工房 ── 制作会社さまの、公開後の小さな直しの外注先。このページは見本で、架空のお店を使っています。</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+Unable to find image 'php:8.3-cli' locally
+8.3-cli: Pulling from library/php
+7ec1805b2e6c: Pulling fs layer
+af2a9f65930e: Pulling fs layer
+44e5e72cf06f: Pulling fs layer
+fdfe78b64af8: Pulling fs layer
+64b01ff325c4: Pulling fs layer
+fe7c6595419d: Pulling fs layer
+114325ca759c: Pulling fs layer
+db7fa57f8540: Pulling fs layer
+40748add9f4f: Pulling fs layer
+e2492954b028: Pulling fs layer
+fdfe78b64af8: Download complete
+af2a9f65930e: Download complete
+114325ca759c: Download complete
+7ec1805b2e6c: Download complete
+e2492954b028: Download complete
+db7fa57f8540: Download complete
+64b01ff325c4: Download complete
+44e5e72cf06f: Download complete
+40748add9f4f: Download complete
+fe7c6595419d: Download complete
+Digest: sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a
+Status: Downloaded newer image for php:8.3-cli
+PHP 8.3.37 (cli) (built: Nov 24 2026 04:26:47) (NTS)
+mbstring
+=== 8.3.37 send_before A
+--stdout
+
+Fatal error: Uncaught Error: Call to undefined function each() in /w/send_before.php:10
+Stack trace:
+#0 /w/run.php(1): include()
+#1 {main}
+  thrown in /w/send_before.php on line 10
+--stderr
+--exit=255
+=== 8.3.37 send_before B
+--stdout
+
+Fatal error: Uncaught Error: Call to undefined function each() in /w/send_before.php:10
+Stack trace:
+#0 /w/run.php(1): include()
+#1 {main}
+  thrown in /w/send_before.php on line 10
+--stderr
+--exit=255
+=== 8.3.37 send_before C
+--stdout
+
+Fatal error: Uncaught Error: Call to undefined function each() in /w/send_before.php:10
+Stack trace:
+#0 /w/run.php(1): include()
+#1 {main}
+  thrown in /w/send_before.php on line 10
+--stderr
+--exit=255
+=== 8.3.37 send_after A
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 8.3.37 send_after B
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0
+=== 8.3.37 send_after C
+--stdout
+
+--END(mb ok)
+--stderr
+--exit=0

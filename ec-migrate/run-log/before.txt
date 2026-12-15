@@ -1,0 +1,16 @@
+規則 12 本 / 古い URL 14 本
+OK  /item/101.html -> 301 -> /products/yakigashi-tsumeawase (200)
+OK  /item/102.html -> 301 -> /products/pound-cake-kisetsu (200)
+OK  /item/103.html -> 301 -> /products/financier-5 (200)
+OK  /item/104.html -> 301 -> /products/madeleine-8 (200)
+OK  /item/105.html -> 301 -> /products/cookie-can (200)
+NG  /item/106.html -> 404(行き先の規則なし)
+OK  /category/gift.html -> 301 -> /collections/gift (200)
+OK  /category/seasonal.html -> 301 -> /collections/seasonal (200)
+OK  /category/all.html -> 301 -> /collections/all (200)
+OK  /guide/shipping.html -> 301 -> /pages/shipping (200)
+OK  /guide/faq.html -> 301 -> /pages/faq (200)
+NG  /guide/payment.html -> 404(行き先の規則なし)
+OK  /company.html -> 301 -> /pages/about (200)
+OK  /contact.html -> 301 -> /pages/contact (200)
+結果: NG 2 本
