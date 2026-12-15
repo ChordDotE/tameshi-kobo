@@ -1,4 +1,65 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ためし工房</title><meta http-equiv="refresh" content="0; url=yago/index.html"></head>
-<body><p><a href="yago/index.html">ためし工房のページへ</a></p></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ためし工房 ── 小さなホームページの直し</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#222;background:#f6f5f2;line-height:1.8}
+  main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:1.5rem;margin:0}
+  .lead{margin:6px 0 24px;color:#444}
+  h2{font-size:1.05rem;margin:30px 0 10px;padding-left:10px;border-left:4px solid #3b5b43}
+  .card{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px 16px}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+  th,td{border:1px solid #ccc;padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef1ec;white-space:nowrap}
+  ol,ul{margin:0;padding-left:1.3em}
+  a{color:#2d5a36}
+  footer{font-size:.8rem;color:#666;margin-top:36px;border-top:1px solid #ddd;padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>ためし工房</h1>
+  <p class="lead">小さなお店・会社のホームページの「押しても先に進めない」「スマホで崩れる」「版を上げたら動かなくなった」を、1か所から直します。</p>
+
+  <h2>どんな者か</h2>
+  <div class="card">
+    個人で営む屋号です。システム開発の会社で4年、不具合の原因を調べて直す仕事をしていました。いまは、小さなホームページの直しと、制作会社さまの公開後の直しの外注を受けています。
+  </div>
+
+  <h2>直せること</h2>
+  <ul>
+    <li>押すと「ページが見つかりません」に出る入口(通販・予約・問い合わせ)の差し替え</li>
+    <li>スマホで横にはみ出す・文字が小さく縮む表示の直し</li>
+    <li>サーバーの PHP の版を上げた後に、問い合わせフォームが送れない・画面が白くなる不具合の直し</li>
+    <li>HTML・CSS・JavaScript と、WordPress のテーマのファイル(PHP)の直し</li>
+  </ul>
+  <p style="font-size:.88rem;color:#555">デザインの作り直し・サーバーの設定・継続の保守はお受けしていません。</p>
+
+  <h2>見本(練習用の架空のお店で作ったもの)</h2>
+  <ul>
+    <li><a href="b3-php/index.html">PHP 8 に上げたら問い合わせが送れなくなった、を直した例</a>(PHP 7.4 と 8.3 で実際に動かした結果つき)</li>
+    <li><a href="b3-sp/index.html">お知らせの記事に貼った表と写真がスマホではみ出していたのを、テーマ側で画面の幅に収めた例</a></li>
+    <li><a href="ec-migrate/index.html">通販を引っ越したあと、古い商品ページを「見つかりません」にしない例</a>(古い住所14本を確かめ、抜け2本を見つけて0本にした記録つき)</li>
+  </ul>
+  <p style="margin:10px 0 0"><a href="design-mihon/index.html">デザインの見本(名刺・本の表紙・ラベル)はこちら</a>(架空の依頼に向けて作ったもの)</p>
+  <p style="font-size:.88rem;color:#555">どれも練習用に作った架空のお店です。実在のお客様のサイトではありません。</p>
+
+  <h2>値段と進め方</h2>
+  <table>
+    <tr><th>値段</th><td>1件 税込5,000円から(目安: 表示の崩れ1か所 5,000円/フォームや PHP の版を上げた後の不具合 8,000円から)。作業の前に金額をお伝えし、ご承諾が無ければ作業はしません。</td></tr>
+    <tr><th>お預かりする物</th><td>直す所の URL とファイルの写しだけ。サーバーやサイトのパスワードはお預かりしません。</td></tr>
+    <tr><th>お渡しする物</th><td>直したファイルと、どの行をどう変えたかの差と、確かめた結果。反映は、お手元か制作会社さまで行っていただきます。</td></tr>
+    <tr><th>お支払い</th><td>直ったのをご確認いただいてから、銀行振込。領収書をお出しします。</td></tr>
+    <tr><th>守秘</th><td>いただいたファイル・会社名・お客様の名前は外に出さず、見本や実績にも使いません。直し終えたら消します。</td></tr>
+  </table>
+
+  <h2>ご連絡</h2>
+  <div class="card">メール: <a href="mailto:myplanexec@gmail.com">myplanexec@gmail.com</a>(お電話は受けていません。お返事はメールでお送りします)</div>
+
+  <footer>ためし工房</footer>
+</main>
+</body>
+</html>

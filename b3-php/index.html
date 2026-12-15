@@ -55,7 +55,7 @@ Stack trace:
   <h2>3. 直したところ(変えたのは3行)</h2>
 <pre><span class="del">- while (list($key, $label) = each($fields)) {</span><span class="add">+ foreach ($fields as $key => $label) {</span><span class="del">-     $lines[] = $label . ': ' . trim($_POST[$key]);</span><span class="add">+     $lines[] = $label . ': ' . trim($_POST[$key] ?? '');</span>  }
 <span class="del">- $lines[] = '予約の品の数: ' . count($items);</span><span class="add">+ $lines[] = '予約の品の数: ' . count((array) $items);</span></pre>
-  <p class="legend">赤い行が直す前、緑の行が直した後。直した後のファイルは PHP 7.4 でも 8 でも同じに動くので、版を上げる前に入れ替えておけます。</p>
+  <p class="legend">赤い行が直す前、緑の行が直した後。1行目は原因の1か所目(10行目)、3行目は2か所目(14行目)の直しです。2行目の <code>?? ''</code> は2つの原因とは別で、欄が無いまま送られたときに PHP 8 で出る注意(無い欄を読む・空の値を trim する)を出さないための1行です(注意だけで止まりはしませんが、記録が注意で埋まるのを防ぎます)。直した後のファイルは PHP 7.4 でも 8 でも同じに動くので、版を上げる前に入れ替えておけます。</p>
 
   <h2>4. 実際に動かして確かめた結果</h2>
   <p class="legend" style="margin-top:0">PHP 7.4.33 と PHP 8.3.37 で、直す前と直した後を、3通りの送り方で動かしました(計12回)。</p>
